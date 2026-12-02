@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/netflix_customer_churn.csv
 data/netflix_churn_clean.csv
+
+models/
+.DS_Store
