@@ -82,7 +82,7 @@ The notebook saves the dashboard code in `src/` as three files: `dashboard_templ
 └── .gitignore
 ```
 
-## Setup
+## How to Run
 
 1. Clone the repo:
    ```
