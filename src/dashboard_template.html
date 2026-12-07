@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Styles for the whole page -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<!-- Title -->
+<header>
+  <h1>Who is most likely to <span>cancel</span> their Netflix subscription?</h1>
+  <p class="lede">An analysis was done on 5,000 subscribers from the Netflix Customer Churn &amp; Engagement dataset (synthetic, Kaggle). You can filter by demographics (age, gender, or region) to see how churn changes for different groups.</p>
+</header>
+
+<!-- Filter bar (stays at the top while scrolling): age slider, gender buttons, region dropdown, filter tags -->
+<section class="fbar" aria-label="Filters">
+  <div class="row">
+    <div class="grp">
+      <span class="lbl" id="ageLbl">Age</span>
+      <div class="range" role="group" aria-labelledby="ageLbl">
+        <div class="track"></div><div class="fill" id="ageFill"></div>
+        <input type="range" id="ageMin" aria-label="Minimum age">
+        <input type="range" id="ageMax" aria-label="Maximum age">
+      </div>
+      <span id="ageText"></span>
+    </div>
+    <div class="grp"><span class="lbl" id="genderLbl">Gender</span><div class="seg mini" id="gender" role="group" aria-labelledby="genderLbl"></div></div>
+    <div class="grp"><span class="lbl" id="regionLbl">Region</span>
+      <div class="dd"><button id="regionBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="regionLbl regionBtn">All ▾</button>
+        <div class="ddmenu" id="regionMenu" hidden></div></div></div>
+    <div class="mini-rate">Churn rate <b id="miniRate">–</b></div>
+  </div>
+  <div class="row">
+    <div class="grp"><span class="lbl">Active filters</span><div id="chips" aria-live="polite"></div></div>
+    <button id="reset">Reset all</button>
+  </div>
+</section>
+
+<!-- Key numbers -->
+<section class="kpis" aria-label="Subscribers that cancelled divided by subscribers in total equals the churn rate">
+  <div class="kpi"><small>Subscribers that cancelled</small><b id="kChurned">–</b></div>
+  <div class="op" aria-hidden="true">÷</div>
+  <div class="kpi"><small>Subscribers in total</small><b id="kSubs">–</b></div>
+  <div class="op" aria-hidden="true">=</div>
+  <div class="kpi hot"><small>Churn rate</small><b id="kRate">–</b></div>
+</section>
+
+<!-- Warning that shows when few subscribers match the filters -->
+<div class="warn" id="warn" role="status" hidden></div>
+
+<!-- Demographics: every age group, gender, and region is always shown (selected ones are highlighted) -->
+<h2 class="sec">Demographics</h2>
+<section class="grid" aria-label="Demographic charts">
+  <div class="card"><h2>Age and gender</h2><p class="note">Shaded = selected ages. The selected gender has a thicker line.</p><div class="chart" id="c_agegender"></div></div>
+  <div class="card"><h2>Region</h2><p class="note">Bigger circles have more subscribers. Click a region to filter.</p><div id="map"></div></div>
+</section>
+
+<h2 class="sec">Viewing and account</h2>
+<!-- How to read the charts -->
+<p class="howto"><b>How to read:</b> Bars show churn rate (% of subscribers who cancelled). The dotted line is the churn rate for the current filters. Hover over a bar to see how many subscribers it includes, and gray labels mean fewer than 30 subscribers.</p>
+
+<!-- Seven churn-rate charts (favorite genre is full width) -->
+<section class="grid" aria-label="Churn rate charts">
+  <div class="card"><h2>Watch hours</h2><div class="chart" id="c_watch"></div></div>
+  <div class="card"><h2>Days since last login</h2><div class="chart" id="c_login"></div></div>
+  <div class="card"><h2>Number of profiles</h2><div class="chart" id="c_profiles"></div></div>
+  <div class="card"><h2>Plan</h2><div class="chart" id="c_plan"></div></div>
+  <div class="card"><h2>Payment method</h2><div class="chart" id="c_pay"></div></div>
+  <div class="card"><h2>Device</h2><div class="chart" id="c_device"></div></div>
+  <div class="card wide"><h2>Favorite genre</h2><div class="chart" id="c_genre"></div></div>
+</section>
+
+<!-- Subscriber risk lookup (uses the final model from the notebook) -->
+<section class="card lookup" aria-label="Subscriber risk lookup">
+  <h2>Subscriber risk lookup</h2>
+  <p class="note" id="lkNote"></p>
+  <div class="cols">
+    <div>
+      <input type="search" id="lkSearch" placeholder="Search by customer ID" aria-label="Search by customer ID">
+      <div class="seg mini" id="lkRisk" role="group" aria-label="Filter by risk level"></div>
+      <div class="list" id="lkList"></div>
+      <div class="count" id="lkCount"></div>
+      <div class="pager"><button id="lkPrev">‹ Prev</button><span id="lkPage"></span><button id="lkNext">Next ›</button></div>
+    </div>
+    <div class="detail" id="lkDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- Data source -->
+<footer><b>Source:</b> Netflix Customer Churn &amp; Engagement Analytics (Kaggle, CC0). The data is synthetic, so patterns may not match real subscribers.</footer>
+</div>
+
+<!-- Plotly draws the charts and the map -->
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<!-- Data from build_dashboard.py, then the code for the filters, charts, and risk lookup -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

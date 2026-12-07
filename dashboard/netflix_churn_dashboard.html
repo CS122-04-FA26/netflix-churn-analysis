@@ -212,7 +212,7 @@ window.LOOKUP_DATA = {"model":"Tuned Random Forest","rows":[["797e3a2d-50ad-478d
 <script>
 // ---------- Filters, charts, and the map ----------
 {
-// Subscriber rows (build_dashboard.py puts them on the page as window.DASHBOARD_DATA)
+// Subscriber rows (the build cell puts them on the page as window.DASHBOARD_DATA)
 const DATA = window.DASHBOARD_DATA;
 const MIN_N = 30;  // fewer subscribers than this shows a warning (results may not be reliable)
 const $ = id => document.getElementById(id);
@@ -462,7 +462,7 @@ $("map").on("plotly_click", ev => toggle("region", ev.points[0].pointIndex));
 
 // ---------- Subscriber risk lookup ----------
 {
-// Test subscribers scored by the final model (build_dashboard.py puts them on the page as window.LOOKUP_DATA)
+// Test subscribers scored by the final model (the build cell puts them on the page as window.LOOKUP_DATA)
 const LOOKUP = window.LOOKUP_DATA;
 // Row layout: [customer_id, churn %, churned, plan, payment, profiles, watch_hours, last_login_days, reasons]
 const $ = id => document.getElementById(id);
