@@ -69,16 +69,18 @@ The notebook saves the dashboard code in `src/` as three files: `dashboard_templ
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   └── README.md          # Info about the dataset (CSV files are created by the notebook, not committed)
+│   └── README.md                       # Info about the dataset (CSV files are created by the notebook, not committed)
 ├── notebooks/
-│   └── netflix_churn_analysis.ipynb   # Analysis, modeling, and dashboard
-├── figures/               # Charts saved by the notebook
+│   └── netflix_churn_analysis.ipynb    # Analysis, modeling, and dashboard
+├── figures/                            # Charts saved by the notebook
 ├── src/
-│   ├── dashboard_template.html   # Dashboard layout (HTML)
-│   ├── style.css                 # Dashboard styles (CSS)
-│   └── script.js                 # Dashboard charts, filters, and lookup (JavaScript)
+│   ├── dashboard_template.html         # Dashboard layout (HTML)
+│   ├── style.css                       # Dashboard styles (CSS)
+│   └── script.js                       # Dashboard charts, filters, and lookup (JavaScript)
 ├── dashboard/
-│   └── netflix_churn_dashboard.html   # Finished dashboard
+│   └── netflix_churn_dashboard.html    # Finished dashboard
+├── docs/
+│   └── CS122_Final_Project_Report.pdf  # Final project report
 └── .gitignore
 ```
 
